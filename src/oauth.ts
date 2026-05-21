@@ -7,7 +7,7 @@ dotenv.config();
 // Load client credentials from environment or use placeholders
 const CLIENT_ID = process.env.GOOGLE_CLIENT_ID || '';
 const CLIENT_SECRET = process.env.GOOGLE_CLIENT_SECRET || '';
-const REDIRECT_URI = process.env.GOOGLE_REDIRECT_URI || 'http://localhost:3000/api/oauth/callback';
+const REDIRECT_URI = process.env.GOOGLE_REDIRECT_URI || 'http://localhost:3050/api/oauth/callback';
 
 export class OAuthService {
   private oauth2Client: OAuth2Client | null = null;
@@ -59,7 +59,7 @@ export class OAuthService {
       });
     } else {
       // Return a local redirect to simulate OAuth callback screen
-      return 'http://localhost:3000/api/oauth/mock-consent';
+      return 'http://localhost:3050/api/oauth/mock-consent';
     }
   }
 

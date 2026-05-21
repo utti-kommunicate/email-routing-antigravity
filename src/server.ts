@@ -7,7 +7,7 @@ import { routerService } from './router';
 import { ingestionRouter } from './ingestion';
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3050;
 
 app.use(cors());
 app.use(express.json());
