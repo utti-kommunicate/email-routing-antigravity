@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Email Routing Architecture & OAuth Console</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="glow-container">
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+  </div>
+
+  <header class="app-header">
+    <div class="header-logo">
+      <div class="logo-icon">✉</div>
+      <div class="logo-text">
+        <h1>Antigravity Router</h1>
+        <span>OAuth 2.0 & Ingestion Engine</span>
+      </div>
+    </div>
+
+    <!-- OAuth Status Bar -->
+    <div class="oauth-status-card" id="oauthCard">
+      <div class="status-indicator">
+        <span class="indicator-dot" id="statusDot"></span>
+        <span id="statusLabel">Checking Connection...</span>
+      </div>
+      <div class="auth-controls">
+        <select id="authModeSelect" class="auth-select">
+          <option value="mock">Mock OAuth (Dev Mode)</option>
+          <option value="real">Real Google OAuth</option>
+        </select>
+        <button id="authBtn" class="btn btn-primary">Connect</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="dashboard-grid">
+    <!-- Column 1: Rules & Settings -->
+    <section class="dashboard-card card-rules">
+      <div class="card-header">
+        <h2>Routing Rules Engine</h2>
+        <span class="badge">Rules List</span>
+      </div>
+      
+      <form id="ruleForm" class="rule-form">
+        <div class="form-group">
+          <label for="pattern">Domain/Sender Pattern</label>
+          <input type="text" id="pattern" placeholder="e.g., *@google.com or support@*" required>
+          <small class="helper-text">Wildcards (*) match any characters. E.g. *@domain.com, billing@*</small>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="destination">Target Destination</label>
+            <select id="destination" required>
+              <option value="engineering">Engineering Channel</option>
+              <option value="support">Support Helpdesk</option>
+              <option value="sales">Sales CRM</option>
+              <option value="billing">Billing System</option>
+              <option value="default_inbox">Default Inbox</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="priority">Priority</label>
+            <input type="number" id="priority" value="5" min="1" max="100" required>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-secondary">Add Routing Rule</button>
+      </form>
+
+      <hr class="card-divider">
+
+      <div class="rules-list-container">
+        <h3>Active Rules (Priority Sorted)</h3>
+        <div id="rulesList" class="rules-list">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Column 2: Ingestion Webhook Sandbox -->
+    <section class="dashboard-card card-sandbox">
+      <div class="card-header">
+        <h2>Ingestion Sandbox</h2>
+        <span class="badge pulse-badge">Webhook Endpoint</span>
+      </div>
+
+      <div class="webhook-url-display">
+        <span class="method">POST</span>
+        <code class="url">/api/ingest</code>
+      </div>
+
+      <div class="sandbox-actions">
+        <button id="triggerBatchBtn" class="btn btn-batch">⚡ Ingest Mock Email Batch</button>
+      </div>
+
+      <div class="sandbox-divider">
+        <span>OR SEND A SINGLE WEBHOOK</span>
+      </div>
+
+      <form id="ingestForm" class="ingest-form">
+        <div class="form-group">
+          <label for="sender">Sender Email</label>
+          <input type="email" id="sender" placeholder="e.g., support@gmail.com" required>
+        </div>
+        <div class="form-group">
+          <label for="recipient">Recipient Email</label>
+          <input type="email" id="recipient" value="inbox@company.com" required>
+        </div>
+        <div class="form-group">
+          <label for="subject">Subject</label>
+          <input type="text" id="subject" placeholder="Enter email subject" required>
+          <small class="helper-text">Add "[fail]" in subject to simulate a processing error</small>
+        </div>
+        <div class="form-group">
+          <label for="body">Message Body</label>
+          <textarea id="body" rows="4" placeholder="Type email content here..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Inject Email Event</button>
+      </form>
+    </section>
+
+    <!-- Column 3: In-Memory Queue & Process Logger -->
+    <section class="dashboard-card card-queue">
+      <div class="card-header">
+        <h2>Queue Processor</h2>
+        <button id="clearQueueBtn" class="btn btn-text">Clear Queue</button>
+      </div>
+
+      <div class="queue-status-summary">
+        <div class="summary-item">
+          <span class="count" id="pendingCount">0</span>
+          <span class="label">Pending</span>
+        </div>
+        <div class="summary-item">
+          <span class="count" id="processingCount">0</span>
+          <span class="label">Processing</span>
+        </div>
+        <div class="summary-item">
+          <span class="count" id="completedCount">0</span>
+          <span class="label">Completed</span>
+        </div>
+        <div class="summary-item">
+          <span class="count" id="failedCount">0</span>
+          <span class="label">Failed</span>
+        </div>
+      </div>
+
+      <div class="queue-jobs-container">
+        <h3>Processing History & Queue Logs</h3>
+        <div id="queueList" class="queue-list">
+          <div class="empty-state">
+            <div class="empty-icon">📭</div>
+            <p>Queue is empty. Trigger mock emails or submit a webhook to see routing in action.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer-info">
+    <p>Antigravity Email Routing Architecture (Express / TypeScript / Google OAuth 2.0)</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
